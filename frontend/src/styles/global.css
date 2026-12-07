@@ -30,13 +30,13 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
-  cursor: url("/cursors/materials-obsidian/ArrowFarCursor-36.png") 4 4, auto;
+  cursor: url("/cursors/materials-obsidian/ArrowFarCursor-36.png") 17 17, auto;
 }
 
 a,
 button,
 [role="button"] {
-  cursor: url("/cursors/materials-obsidian/ArrowCursor-36.png") 4 4, pointer;
+  cursor: url("/cursors/materials-obsidian/ArrowCursor-36.png") 18 17, pointer;
 }
 
 .font-brush {

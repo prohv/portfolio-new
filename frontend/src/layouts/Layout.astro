@@ -22,9 +22,10 @@ const { title = 'ProHV — Portfolio', showBack = false } = Astro.props;
       <header class="fixed top-0 left-0 right-0 z-20 px-6 py-5 md:px-10">
         <a
           href="/#menu"
-          class="ink-link font-brush text-xl md:text-2xl text-[#1f1b18] opacity-80 hover:opacity-100"
+          aria-label="Back to menu"
+          class="inline-block opacity-70 transition-opacity duration-200 hover:opacity-100"
         >
-          ← ProHV
+          <img src="/icons/home.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain select-none" />
         </a>
       </header>
     )}
