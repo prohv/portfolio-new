@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LandingExperience from '../components/LandingExperience.jsx';
+import { getProfile } from '../lib/directus';
+
+const profile = await getProfile();
 ---
 
 <Layout title="Harsh's Portfolio">
-  <LandingExperience client:load />
+  <LandingExperience client:load handle={profile.handle} tagline={profile.tagline} />
 </Layout>

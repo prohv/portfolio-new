@@ -1,24 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FadeContent from '../components/FadeContent.jsx';
+import { assetUrl, getBlogs } from '../lib/directus';
 
-const dummyBlogs = [
-  {
-    title: 'Why Boring Architecture Ages Well',
-    description: 'Notes on keeping backend schemas simple, predictable, and easy to reason about.',
-    mediumUrl: 'https://medium.com'
-  },
-  {
-    title: 'Designing Without Plastic Gradients',
-    description: 'Exploring paper textures, ink contrast, and typography that feels human.',
-    mediumUrl: 'https://medium.com'
-  },
-  {
-    title: 'Shipping Fast with Astro & Directus',
-    description: 'Pairing a lightweight static-first frontend with a structured headless CMS.',
-    mediumUrl: 'https://medium.com'
-  }
-];
+const blogs = await getBlogs();
 ---
 
 <Layout title="Blogs" showBack={true}>
@@ -28,24 +13,42 @@ const dummyBlogs = [
       <p class="mt-2 text-base text-[#4b433c]">Thoughts, write-ups, and engineering notes.</p>
     </FadeContent>
 
-    <div class="mt-12 grid gap-10 sm:grid-cols-2">
-      {dummyBlogs.map((blog, idx) => (
-        <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
-          <article class="flex flex-col pb-4">
-            <a
-              href={blog.mediumUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Read ${blog.title} on Medium`}
-              class="mb-4 flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-[#1f1b18]/20 bg-[#1f1b18]/[0.04] transition-colors duration-200 hover:border-[#1f1b18]/50 hover:bg-[#1f1b18]/[0.08]"
-            >
-              <span class="font-brush text-2xl text-[#70655b]">article cover</span>
-            </a>
-            <h2 class="font-brush text-3xl text-[#1f1b18]">{blog.title}</h2>
-            <p class="mt-2 text-base leading-relaxed text-[#4b433c]">{blog.description}</p>
-          </article>
-        </FadeContent>
-      ))}
-    </div>
+    {blogs.length === 0 ? (
+      <FadeContent client:load effect="mist" duration={1.1} delay={0.15} trigger="mount">
+        <p class="mt-12 text-xl text-[#70655b]">No blog posts published yet.</p>
+      </FadeContent>
+    ) : (
+      <div class="mt-12 grid gap-10 sm:grid-cols-2">
+        {blogs.map((blog, idx) => {
+          const coverSrc = assetUrl(blog.cover_image);
+          return (
+            <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
+              <article class="flex flex-col pb-4">
+                <a
+                  href={blog.medium_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Read ${blog.title} on Medium`}
+                  class="mb-4 flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-lg border border-[#1f1b18]/20 bg-[#1f1b18]/[0.04] transition-colors duration-200 hover:border-[#1f1b18]/50 hover:bg-[#1f1b18]/[0.08]"
+                >
+                  {coverSrc ? (
+                    <img
+                      src={coverSrc}
+                      alt={blog.title}
+                      loading="lazy"
+                      class="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span class="font-brush text-2xl text-[#70655b]">article cover</span>
+                  )}
+                </a>
+                <h2 class="font-brush text-3xl text-[#1f1b18]">{blog.title}</h2>
+                <p class="mt-2 text-base leading-relaxed text-[#4b433c]">{blog.description}</p>
+              </article>
+            </FadeContent>
+          );
+        })}
+      </div>
+    )}
   </section>
 </Layout>

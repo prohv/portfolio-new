@@ -10,7 +10,10 @@ const MENU_ITEMS = [
   { label: 'Connect', href: '/connect', iconSrc: '/icons/connect.png' }
 ];
 
-export default function LandingExperience() {
+export default function LandingExperience({
+  handle = 'prohv',
+  tagline = 'Full-stack builder crafting clean systems, web experiences, and thoughtful software.'
+}) {
   const [navigatingTo, setNavigatingTo] = useState(null);
 
   const handleMenuClick = (e, href) => {
@@ -37,10 +40,10 @@ export default function LandingExperience() {
           className="flex max-w-2xl flex-col items-center"
         >
           <h1 className="font-brush text-8xl sm:text-9xl md:text-[11rem] lg:text-[13rem] leading-none tracking-wide text-[#1f1b18] select-none">
-            prohv
+            {handle}
           </h1>
           <p className="mt-10 max-w-md text-xl sm:text-2xl leading-tight text-[#4b433c]">
-            Full-stack builder crafting clean systems, web experiences, and thoughtful software.
+            {tagline}
           </p>
         </FadeContent>
       </section>

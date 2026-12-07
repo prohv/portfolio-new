@@ -1,12 +1,21 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FadeContent from '../components/FadeContent.jsx';
+import { assetUrl, getProfile } from '../lib/directus';
+
+const profile = await getProfile();
+const resumeHref = assetUrl(profile.resume);
+const stripProtocol = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const connectLinks = [
-  { label: 'Email', value: 'proharshv11@gmail.com', href: 'mailto:proharshv11@gmail.com' },
-  { label: 'GitHub', value: 'github.com/prohv', href: 'https://github.com/prohv' },
-  { label: 'Twitter', value: 'x.com/proharshv', href: 'https://x.com/proharshv' },
-  { label: 'Resume', value: 'view', href: '#' }
+  { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
+  ...(profile.github_url
+    ? [{ label: 'GitHub', value: stripProtocol(profile.github_url), href: profile.github_url }]
+    : []),
+  ...(profile.twitter_url
+    ? [{ label: 'Twitter', value: stripProtocol(profile.twitter_url), href: profile.twitter_url }]
+    : []),
+  ...(resumeHref ? [{ label: 'Resume', value: 'view', href: resumeHref }] : [])
 ];
 ---
 

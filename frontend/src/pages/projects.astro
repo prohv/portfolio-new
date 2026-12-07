@@ -1,30 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FadeContent from '../components/FadeContent.jsx';
+import { assetUrl, getProjects } from '../lib/directus';
 
-const dummyProjects = [
-  {
-    title: 'InkNote',
-    description: 'Minimalist markdown workspace with local-first sync and distraction-free typography.',
-    github: 'https://github.com/ProHV',
-    live: 'https://example.com',
-    hasImage: true
-  },
-  {
-    title: 'PulseCLI',
-    description: 'Lightweight terminal monitor for tracking API latency and Postgres health in real time.',
-    github: 'https://github.com/ProHV',
-    live: null,
-    hasImage: true
-  },
-  {
-    title: 'PaperGrid',
-    description: 'CSS-first layout experiment inspired by editorial print grids and analog zines.',
-    github: 'https://github.com/ProHV',
-    live: 'https://example.com',
-    hasImage: true
-  }
-];
+const projects = await getProjects();
 ---
 
 <Layout title="Projects" showBack={true}>
@@ -34,50 +13,62 @@ const dummyProjects = [
       <p class="mt-2 text-base text-[#4b433c]">Selected builds and experiments.</p>
     </FadeContent>
 
-    <div class="mt-12 grid gap-10 sm:grid-cols-2">
-      {dummyProjects.map((project, idx) => (
-        <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
-          <article class="flex flex-col pb-4">
-            {project.hasImage && (
-              <div class="mb-4 flex aspect-[16/10] w-full items-center justify-center rounded-lg border border-[#1f1b18]/20 bg-[#1f1b18]/[0.04]">
-                <span class="font-brush text-2xl text-[#70655b]">{project.title} preview</span>
-              </div>
-            )}
-
-            <div class="flex items-center justify-between gap-4">
-              <h2 class="font-brush text-3xl text-[#1f1b18]">{project.title}</h2>
-              <div class="flex shrink-0 items-center gap-3">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} GitHub`}
-                    title="GitHub"
-                    class="inline-flex items-center justify-center p-1 opacity-75 transition-opacity duration-200 hover:opacity-100"
-                  >
-                    <img src="/icons/github.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain select-none" />
-                  </a>
+    {projects.length === 0 ? (
+      <FadeContent client:load effect="mist" duration={1.1} delay={0.15} trigger="mount">
+        <p class="mt-12 text-xl text-[#70655b]">No projects published yet.</p>
+      </FadeContent>
+    ) : (
+      <div class="mt-12 grid gap-10 sm:grid-cols-2">
+        {projects.map((project, idx) => {
+          const imageSrc = assetUrl(project.image);
+          return (
+            <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
+              <article class="flex flex-col pb-4">
+                {imageSrc && (
+                  <img
+                    src={imageSrc}
+                    alt={project.title}
+                    loading="lazy"
+                    class="mb-4 aspect-[16/10] w-full rounded-lg border border-[#1f1b18]/20 object-cover"
+                  />
                 )}
-                {project.live && (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} Live Site`}
-                    title="Live Site"
-                    class="inline-flex items-center justify-center p-1 opacity-75 transition-opacity duration-200 hover:opacity-100"
-                  >
-                    <img src="/icons/live.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain select-none" />
-                  </a>
-                )}
-              </div>
-            </div>
 
-            <p class="mt-2 text-base leading-relaxed text-[#4b433c]">{project.description}</p>
-          </article>
-        </FadeContent>
-      ))}
-    </div>
+                <div class="flex items-center justify-between gap-4">
+                  <h2 class="font-brush text-3xl text-[#1f1b18]">{project.title}</h2>
+                  <div class="flex shrink-0 items-center gap-3">
+                    {project.github_url && (
+                      <a
+                        href={project.github_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} GitHub`}
+                        title="GitHub"
+                        class="inline-flex items-center justify-center p-1 opacity-75 transition-opacity duration-200 hover:opacity-100"
+                      >
+                        <img src="/icons/github.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain select-none" />
+                      </a>
+                    )}
+                    {project.live_url && (
+                      <a
+                        href={project.live_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} Live Site`}
+                        title="Live Site"
+                        class="inline-flex items-center justify-center p-1 opacity-75 transition-opacity duration-200 hover:opacity-100"
+                      >
+                        <img src="/icons/live.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain select-none" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <p class="mt-2 text-base leading-relaxed text-[#4b433c]">{project.description}</p>
+              </article>
+            </FadeContent>
+          );
+        })}
+      </div>
+    )}
   </section>
 </Layout>
