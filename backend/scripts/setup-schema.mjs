@@ -105,7 +105,7 @@ const sortField = {
   field: 'sort',
   type: 'integer',
   schema: { is_nullable: true },
-  meta: { interface: 'input', hidden: true }
+  meta: { interface: 'input', hidden: false, width: 'half', note: 'Lower numbers appear first' }
 };
 
 async function main() {

@@ -202,9 +202,9 @@ fields:
       display_options: null
       field: sort
       group: null
-      hidden: true
+      hidden: false
       interface: input
-      note: null
+      note: Lower numbers appear first
       options: null
       readonly: false
       required: false
@@ -214,7 +214,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: blogs
@@ -487,9 +487,9 @@ fields:
       display_options: null
       field: sort
       group: null
-      hidden: true
+      hidden: false
       interface: input
-      note: null
+      note: Lower numbers appear first
       options: null
       readonly: false
       required: false
@@ -499,7 +499,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: certs
@@ -972,9 +972,9 @@ fields:
       display_options: null
       field: sort
       group: null
-      hidden: true
+      hidden: false
       interface: input
-      note: null
+      note: Lower numbers appear first
       options: null
       readonly: false
       required: false
@@ -984,7 +984,7 @@ fields:
       translations: null
       validation: null
       validation_message: null
-      width: full
+      width: half
     schema:
       name: sort
       table: projects
