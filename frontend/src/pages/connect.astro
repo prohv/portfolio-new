@@ -30,12 +30,12 @@ const connectLinks = [
       {connectLinks.map((item, idx) => (
         <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.1} trigger="mount">
           <div class="flex flex-col justify-between gap-1 pb-2 sm:flex-row sm:items-baseline">
-            <span class="font-brush text-2xl text-[#70655b]">{item.label}</span>
+            <span class="font-brush text-xl sm:text-2xl text-[#70655b]">{item.label}</span>
             <a
               href={item.href}
               target={item.href.startsWith('http') ? '_blank' : undefined}
               rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-              class="font-brush text-2xl text-[#1f1b18]/75 transition-colors duration-200 hover:text-black"
+              class="font-brush text-xl sm:text-2xl text-[#1f1b18]/75 transition-colors duration-200 hover:text-black"
             >
               {item.value}
             </a>

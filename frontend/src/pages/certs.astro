@@ -22,7 +22,7 @@ const certs = await getCerts();
         {certs.map((cert, idx) => (
           <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
             <article class="flex items-center justify-between gap-4 pb-2">
-              <h2 class="font-brush text-2xl sm:text-3xl text-[#1f1b18]">{cert.title}</h2>
+              <h2 class="font-brush text-xl sm:text-3xl text-[#1f1b18]">{cert.title}</h2>
 
               <a
                 href={cert.credential_url}

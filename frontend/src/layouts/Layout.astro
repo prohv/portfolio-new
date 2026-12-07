@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import FadeContent from '../components/FadeContent.jsx';
 
 interface Props {
   title?: string;
@@ -17,16 +18,18 @@ const { title = "Harsh's Portfolio", showBack = false } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen selection:bg-[#1f1b18] selection:text-[#ece3d2]">
+  <body class="relative min-h-screen selection:bg-[#1f1b18] selection:text-[#ece3d2]">
     {showBack && (
-      <header class="fixed top-0 left-0 right-0 z-20 px-6 py-5 md:px-10">
-        <a
-          href="/#menu"
-          aria-label="Back to menu"
-          class="inline-block opacity-70 transition-opacity duration-200 hover:opacity-100"
-        >
-          <img src="/icons/home.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain select-none" />
-        </a>
+      <header class="absolute top-0 left-0 right-0 z-20 px-6 py-5 md:px-10">
+        <FadeContent client:load effect="mist" duration={1.1} trigger="mount" className="inline-block">
+          <a
+            href="/#menu"
+            aria-label="Back to menu"
+            class="inline-block opacity-70 transition-opacity duration-200 hover:opacity-100"
+          >
+            <img src="/icons/home.png" alt="" aria-hidden="true" class="h-9 w-9 object-contain select-none" />
+          </a>
+        </FadeContent>
       </header>
     )}
     <main>
