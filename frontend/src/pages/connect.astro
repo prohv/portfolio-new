@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeContent from '../components/FadeContent.jsx';
+
+const connectLinks = [
+  { label: 'Email', value: 'proharshv11@gmail.com', href: 'mailto:proharshv11@gmail.com' },
+  { label: 'GitHub', value: 'github.com/prohv', href: 'https://github.com/prohv' },
+  { label: 'Twitter', value: 'x.com/proharshv', href: 'https://x.com/proharshv' },
+  { label: 'Resume', value: 'view', href: '#' }
+];
+---
+
+<Layout title="Connect" showBack={true}>
+  <section class="mx-auto max-w-3xl px-6 pt-28 pb-20">
+    <FadeContent client:load effect="mist" duration={1.2} trigger="mount">
+      <h1 class="font-brush text-5xl sm:text-6xl text-[#1f1b18]">Connect</h1>
+      <p class="mt-2 text-base text-[#4b433c]">Reach out or find me around the web.</p>
+    </FadeContent>
+
+    <div class="mt-12 flex flex-col gap-6">
+      {connectLinks.map((item, idx) => (
+        <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.1} trigger="mount">
+          <div class="flex flex-col justify-between gap-1 pb-2 sm:flex-row sm:items-baseline">
+            <span class="font-brush text-2xl text-[#70655b]">{item.label}</span>
+            <a
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
+              class="font-brush text-2xl text-[#1f1b18]/75 transition-colors duration-200 hover:text-black"
+            >
+              {item.value}
+            </a>
+          </div>
+        </FadeContent>
+      ))}
+    </div>
+  </section>
+</Layout>

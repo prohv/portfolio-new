@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FadeContent from '../components/FadeContent.jsx';
+
+const dummyCerts = [
+  {
+    title: 'AWS Certified Solutions Architect',
+    url: 'https://aws.amazon.com/certification/'
+  },
+  {
+    title: 'PostgreSQL Associate Certification',
+    url: 'https://www.postgresql.org/'
+  },
+  {
+    title: 'Meta Back-End Developer Professional Certificate',
+    url: 'https://www.coursera.org/'
+  }
+];
+---
+
+<Layout title="Certs" showBack={true}>
+  <section class="mx-auto max-w-3xl px-6 pt-28 pb-20">
+    <FadeContent client:load effect="mist" duration={1.2} trigger="mount">
+      <h1 class="font-brush text-5xl sm:text-6xl text-[#1f1b18]">Certs</h1>
+      <p class="mt-2 text-base text-[#4b433c]">Verified credentials and courses.</p>
+    </FadeContent>
+
+    <div class="mt-12 flex flex-col gap-12">
+      {dummyCerts.map((cert, idx) => (
+        <FadeContent client:load effect="mist" duration={1.1} delay={0.15 + idx * 0.12} trigger="mount">
+          <article class="flex items-center justify-between gap-4 pb-2">
+            <h2 class="font-brush text-2xl sm:text-3xl text-[#1f1b18]">{cert.title}</h2>
+
+            <a
+              href={cert.url}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`View ${cert.title} credential`}
+              title="View Credential"
+              class="inline-flex shrink-0 items-center justify-center p-1 opacity-75 transition-opacity duration-200 hover:opacity-100"
+            >
+              <img src="/icons/live.png" alt="" aria-hidden="true" class="h-6 w-6 object-contain select-none" />
+            </a>
+          </article>
+        </FadeContent>
+      ))}
+    </div>
+  </section>
+</Layout>
