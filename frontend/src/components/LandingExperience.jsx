@@ -23,6 +23,14 @@ export default function LandingExperience({
     if (typeof window !== 'undefined' && window.location.hash === '#menu') {
       setView('menu');
     }
+    const handlePageShow = e => {
+      if (e.persisted) {
+        setNavigatingTo(null);
+        setFadingOut(false);
+      }
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
   }, []);
 
   const switchView = nextView => {

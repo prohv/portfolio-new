@@ -201,10 +201,13 @@ const FadeContent = ({
       }
 
       const seconds = Math.max(toSeconds(duration) || 0, 0.01);
-      const blurAmount = blur === true ? 10 : Math.max(Number(blur) || 0, 0);
+      const isMobileOrTouch =
+        window.matchMedia?.('(hover: none), (pointer: coarse), (max-width: 767px)').matches ?? false;
+      const noisy = NOISE_EFFECTS.includes(effect) && !isMobileOrTouch;
+      const fallbackBlur = !noisy && effect === 'mist' ? 8 : 0;
+      const blurAmount = blur === true ? 10 : Math.max(Number(blur) || 0, fallbackBlur);
       const startOpacity = clamp01(Number(initialOpacity) || 0);
       const staggerVars = stagger > 0 ? { stagger: { each: toSeconds(stagger), from: staggerFrom } } : {};
-      const noisy = NOISE_EFFECTS.includes(effect);
       const looks = noisy ? [] : getLooks(effect, blurAmount, startOpacity);
 
       if (noisy) masks = targets.map(target => createNoiseMask(target, effect, startOpacity, blurAmount));
