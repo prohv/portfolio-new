@@ -19,6 +19,70 @@ const { title = "Harsh's Portfolio", showBack = false } = Astro.props;
     <title>{title}</title>
   </head>
   <body class="relative min-h-screen selection:bg-[#1f1b18] selection:text-[#ece3d2]">
+    <div
+      id="bg-paper"
+      aria-hidden="true"
+      class="bg-paper-layer pointer-events-none fixed inset-0 -z-10 opacity-0 transition-opacity duration-700 ease-out"
+    ></div>
+    <div
+      id="bg-loader"
+      aria-hidden="true"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-[#ece3d2] transition-opacity duration-500 ease-out"
+    >
+      <svg class="h-12 w-12" viewBox="0 0 56 56" fill="none">
+        <circle
+          cx="28"
+          cy="28"
+          r="22"
+          stroke="#1f1b18"
+          stroke-opacity="0.14"
+          stroke-width="3"
+        />
+        <circle
+          cx="28"
+          cy="28"
+          r="22"
+          stroke="#1f1b18"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-dasharray="138"
+          class="enso-loader"
+        />
+      </svg>
+    </div>
+    <script is:inline>
+      (() => {
+        const paper = document.getElementById('bg-paper');
+        const loader = document.getElementById('bg-loader');
+        let done = false;
+
+        const reveal = (immediate) => {
+          if (done) return;
+          done = true;
+          if (immediate && paper) {
+            paper.classList.remove('opacity-0');
+            loader?.remove();
+            return;
+          }
+          paper?.classList.remove('opacity-0');
+          if (loader) {
+            loader.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => loader.remove(), 500);
+          }
+        };
+
+        const img = new Image();
+        img.src = '/bg-white-paper.jpg';
+        if (img.complete && img.naturalWidth > 0) {
+          reveal(true);
+        } else {
+          const onReady = () => reveal(false);
+          img.onload = () => (img.decode ? img.decode().then(onReady, onReady) : onReady());
+          img.onerror = onReady;
+          setTimeout(onReady, 4000);
+        }
+      })();
+    </script>
     <div id="page-shell" class="transition-all duration-500 ease-out">
       {showBack && (
         <header class="absolute top-0 left-0 right-0 z-20 px-6 py-5 md:px-10">

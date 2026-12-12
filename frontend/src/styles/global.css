@@ -24,13 +24,36 @@ body {
   font-family: "Hoshiko Satsuki", Georgia, serif;
   letter-spacing: 0.03em;
   background-color: #ece3d2;
+  -webkit-font-smoothing: antialiased;
+  cursor: url("/cursors/materials-obsidian/ArrowFarCursor-36.png") 17 17, auto;
+}
+
+.bg-paper-layer {
+  background-color: #ece3d2;
   background-image: linear-gradient(var(--paper-tint), var(--paper-tint)), url("/bg-white-paper.jpg");
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
   background-repeat: no-repeat;
-  -webkit-font-smoothing: antialiased;
-  cursor: url("/cursors/materials-obsidian/ArrowFarCursor-36.png") 17 17, auto;
+}
+
+@keyframes enso-spin {
+  0% {
+    stroke-dashoffset: 138;
+    transform: rotate(0deg);
+  }
+  50% {
+    stroke-dashoffset: 38;
+    transform: rotate(160deg);
+  }
+  100% {
+    stroke-dashoffset: 138;
+    transform: rotate(360deg);
+  }
+}
+
+.enso-loader {
+  transform-origin: center;
+  animation: enso-spin 1.4s ease-in-out infinite;
 }
 
 a,
